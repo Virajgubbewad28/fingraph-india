@@ -1,0 +1,23 @@
+# Secrets & Environment
+.env
+.streamlit/secrets.toml
+
+# Virtual Environments & Python Artifacts
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Runtime Caches & Local Filings
+data/cache/
+data/filings/
+
+# macOS & IDE
+.DS_Store
+.vscode/
+.idea/
+*.pdf
+.agents/
+.claude/
