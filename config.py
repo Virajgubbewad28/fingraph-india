@@ -13,6 +13,16 @@ CACHE_DIR = BASE_DIR / "data" / "cache"
 FILINGS_DIR = BASE_DIR / "data" / "filings"
 CACHE_DIR.mkdir(parents=True, exist_ok=True)
 FILINGS_DIR.mkdir(parents=True, exist_ok=True)
+_SEED_DIR = BASE_DIR / "assets" / "seed_cache"
+if _SEED_DIR.exists():
+    import shutil as _shutil
+    for _sf in _SEED_DIR.iterdir():
+        _dst = CACHE_DIR / _sf.name
+        if _sf.is_file() and not _dst.exists():
+            try:
+                _shutil.copy2(_sf, _dst)
+            except Exception:
+                pass
 
 
 def get_secret(key: str, default: str = "") -> str:
@@ -34,7 +44,7 @@ GOOGLE_API_KEY = get_secret("GOOGLE_API_KEY")
 GEMINI_MODEL = get_secret("GEMINI_MODEL", "gemini-2.5-flash")
 
 _LAST_CALL_TIME = 0.0
-MIN_INTERVAL_SEC = 1.5
+MIN_INTERVAL_SEC = 0.2
 
 
 def _v(val, suffix="", prefix=""):

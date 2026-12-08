@@ -1,0 +1,26 @@
+[
+  {
+    "name": "NIFTY 50",
+    "value": 25955.45,
+    "change_pct": 0.13,
+    "as_of": "2026-12-08 09:40"
+  },
+  {
+    "name": "NIFTY BANK",
+    "value": 64613.7,
+    "change_pct": 0.54,
+    "as_of": "2026-12-08 09:40"
+  },
+  {
+    "name": "NIFTY IT",
+    "value": 34152.65,
+    "change_pct": -0.85,
+    "as_of": "2026-12-08 09:40"
+  },
+  {
+    "name": "INDIA VIX",
+    "value": 14.38,
+    "change_pct": -3.88,
+    "as_of": "2026-12-08 09:40"
+  }
+]

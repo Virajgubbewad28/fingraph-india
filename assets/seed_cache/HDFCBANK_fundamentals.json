@@ -1,0 +1,827 @@
+{
+  "symbol": "HDFCBANK",
+  "available": true,
+  "data_status": "LIVE",
+  "error": null,
+  "nse_meta": {
+    "symbol": "HDFCBANK",
+    "name": "HDFC Bank Limited",
+    "isin": "INE040A01034",
+    "series": "EQ"
+  },
+  "company_id": "1298",
+  "top_ratios": {
+    "Market Cap": 1348558.0,
+    "Current Price": 874.0,
+    "High / Low": 1006.0,
+    "Stock P/E": 16.8,
+    "Book Value": 391.0,
+    "Dividend Yield": 1.49,
+    "ROCE": 7.02,
+    "ROE": 13.6,
+    "Face Value": 1.0
+  },
+  "cagr_tables": {
+    "sales_growth": {
+      "10 Years": 19.0,
+      "5 Years": 22.0,
+      "3 Years": 27.0,
+      "TTM": 4.0
+    },
+    "profit_growth": {
+      "10 Years": 19.0,
+      "5 Years": 19.0,
+      "3 Years": 18.0,
+      "TTM": 11.0
+    }
+  },
+  "historical_valuation_api": {
+    "Price to BV": 2.2,
+    "Book Value": 391.39,
+    "Median PBV = 2.8": "2.8",
+    "TTM EPS": 52.02,
+    "PE": 16.7,
+    "Median PE = 20.0": "20.0"
+  },
+  "profit_loss_full": {
+    "Mar 2015": {
+      "Revenue": 50666.0,
+      "Revenue growth": 19.0,
+      "Interest": 27288.0,
+      "Expenses": 16164.0,
+      "Financing Profit": 7214.0,
+      "Financing Margin %": 14.0,
+      "Other Income": 9546.0,
+      "Depreciation": 680.0,
+      "Profit before tax": 16079.0,
+      "Tax %": 33.0,
+      "Net Profit": 10703.0,
+      "EPS in Rs": 10.66,
+      "Dividend Payout %": 19.0
+    },
+    "Mar 2016": {
+      "Revenue": 63162.0,
+      "Revenue growth": 25.0,
+      "Interest": 34070.0,
+      "Expenses": 20055.0,
+      "Financing Profit": 9037.0,
+      "Financing Margin %": 14.0,
+      "Other Income": 11212.0,
+      "Depreciation": 738.0,
+      "Profit before tax": 19511.0,
+      "Tax %": 34.0,
+      "Net Profit": 12821.0,
+      "EPS in Rs": 12.66,
+      "Dividend Payout %": 19.0
+    },
+    "Mar 2017": {
+      "Revenue": 73271.0,
+      "Revenue growth": 16.0,
+      "Interest": 38042.0,
+      "Expenses": 23856.0,
+      "Financing Profit": 11374.0,
+      "Financing Margin %": 16.0,
+      "Other Income": 12905.0,
+      "Depreciation": 886.0,
+      "Profit before tax": 23393.0,
+      "Tax %": 35.0,
+      "Net Profit": 15317.0,
+      "EPS in Rs": 14.91,
+      "Dividend Payout %": 18.0
+    },
+    "Mar 2018": {
+      "Revenue": 85288.0,
+      "Revenue growth": 16.0,
+      "Interest": 42381.0,
+      "Expenses": 29532.0,
+      "Financing Profit": 13374.0,
+      "Financing Margin %": 16.0,
+      "Other Income": 16057.0,
+      "Depreciation": 967.0,
+      "Profit before tax": 28464.0,
+      "Tax %": 35.0,
+      "Net Profit": 18561.0,
+      "EPS in Rs": 17.83,
+      "Dividend Payout %": 18.0
+    },
+    "Mar 2019": {
+      "Revenue": 105161.0,
+      "Revenue growth": 23.0,
+      "Interest": 53713.0,
+      "Expenses": 34856.0,
+      "Financing Profit": 16592.0,
+      "Financing Margin %": 16.0,
+      "Other Income": 18947.0,
+      "Depreciation": 1221.0,
+      "Profit before tax": 34318.0,
+      "Tax %": 35.0,
+      "Net Profit": 22446.0,
+      "EPS in Rs": 20.5,
+      "Dividend Payout %": 18.0
+    },
+    "Mar 2020": {
+      "Revenue": 122189.0,
+      "Revenue growth": 16.0,
+      "Interest": 62137.0,
+      "Expenses": 45459.0,
+      "Financing Profit": 14593.0,
+      "Financing Margin %": 12.0,
+      "Other Income": 24879.0,
+      "Depreciation": 1277.0,
+      "Profit before tax": 38195.0,
+      "Tax %": 29.0,
+      "Net Profit": 27296.0,
+      "EPS in Rs": 24.85,
+      "Dividend Payout %": 5.0
+    },
+    "Mar 2021": {
+      "Revenue": 128552.0,
+      "Revenue growth": 5.0,
+      "Interest": 59248.0,
+      "Expenses": 52457.0,
+      "Financing Profit": 16848.0,
+      "Financing Margin %": 13.0,
+      "Other Income": 27333.0,
+      "Depreciation": 1385.0,
+      "Profit before tax": 42796.0,
+      "Tax %": 26.0,
+      "Net Profit": 31857.0,
+      "EPS in Rs": 28.87,
+      "Dividend Payout %": 11.0
+    },
+    "Mar 2022": {
+      "Revenue": 135936.0,
+      "Revenue growth": 6.0,
+      "Interest": 58584.0,
+      "Expenses": 56557.0,
+      "Financing Profit": 20795.0,
+      "Financing Margin %": 15.0,
+      "Other Income": 31759.0,
+      "Depreciation": 1681.0,
+      "Profit before tax": 50873.0,
+      "Tax %": 25.0,
+      "Net Profit": 38151.0,
+      "EPS in Rs": 34.31,
+      "Dividend Payout %": 23.0
+    },
+    "Mar 2023": {
+      "Revenue": 170754.0,
+      "Revenue growth": 26.0,
+      "Interest": 77780.0,
+      "Expenses": 63042.0,
+      "Financing Profit": 29932.0,
+      "Financing Margin %": 18.0,
+      "Other Income": 33912.0,
+      "Depreciation": 2345.0,
+      "Profit before tax": 61498.0,
+      "Tax %": 25.0,
+      "Net Profit": 46149.0,
+      "EPS in Rs": 41.22,
+      "Dividend Payout %": 23.0
+    },
+    "Mar 2024": {
+      "Revenue": 283649.0,
+      "Revenue growth": 66.0,
+      "Interest": 154139.0,
+      "Expenses": 174196.0,
+      "Financing Profit": -44685.0,
+      "Financing Margin %": -16.0,
+      "Other Income": 124346.0,
+      "Depreciation": 3092.0,
+      "Profit before tax": 76569.0,
+      "Tax %": 15.0,
+      "Net Profit": 65446.0,
+      "EPS in Rs": 42.16,
+      "Dividend Payout %": 23.0
+    },
+    "Mar 2025": {
+      "Revenue": 336367.0,
+      "Revenue growth": 19.0,
+      "Interest": 183894.0,
+      "Expenses": 186974.0,
+      "Financing Profit": -34501.0,
+      "Financing Margin %": -10.0,
+      "Other Income": 134548.0,
+      "Depreciation": 3805.0,
+      "Profit before tax": 96242.0,
+      "Tax %": 24.0,
+      "Net Profit": 73440.0,
+      "EPS in Rs": 46.26,
+      "Dividend Payout %": 24.0
+    },
+    "Mar 2026": {
+      "Revenue": 348615.0,
+      "Revenue growth": 4.0,
+      "Interest": 185491.0,
+      "Expenses": 203635.0,
+      "Financing Profit": -40511.0,
+      "Financing Margin %": -12.0,
+      "Other Income": 146848.0,
+      "Depreciation": 4195.0,
+      "Profit before tax": 102141.0,
+      "Tax %": 22.0,
+      "Net Profit": 79219.0,
+      "EPS in Rs": 49.39,
+      "Dividend Payout %": 31.0
+    },
+    "TTM": {
+      "Revenue": 359956.0,
+      "Revenue growth": 4.0,
+      "Interest": 189335.0,
+      "Expenses": 206493.0,
+      "Financing Profit": -35871.0,
+      "Financing Margin %": -10.0,
+      "Other Income": 146360.0,
+      "Depreciation": 0.0,
+      "Profit before tax": 110488.0,
+      "Tax %": 0.0,
+      "Net Profit": 83685.0,
+      "EPS in Rs": 52.02,
+      "Dividend Payout %": 0.0
+    }
+  },
+  "balance_sheet_full": {
+    "Mar 2015": {
+      "Equity Capital": 501.0,
+      "Reserves": 62653.0,
+      "Deposits": 450284.0,
+      "Borrowing": 59478.0,
+      "Other Liabilities": 34181.0,
+      "Total Liabilities": 607097.0,
+      "Fixed Assets": 3225.0,
+      "CWIP": 0.0,
+      "Investments": 149454.0,
+      "Other Assets": 454417.0,
+      "Total Assets": 607097.0
+    },
+    "Mar 2016": {
+      "Equity Capital": 506.0,
+      "Reserves": 73798.0,
+      "Deposits": 545873.0,
+      "Borrowing": 103714.0,
+      "Other Liabilities": 38321.0,
+      "Total Liabilities": 762212.0,
+      "Fixed Assets": 3667.0,
+      "CWIP": 0.0,
+      "Investments": 193634.0,
+      "Other Assets": 564912.0,
+      "Total Assets": 762212.0
+    },
+    "Mar 2017": {
+      "Equity Capital": 513.0,
+      "Reserves": 91281.0,
+      "Deposits": 643134.0,
+      "Borrowing": 98416.0,
+      "Other Liabilities": 59000.0,
+      "Total Liabilities": 892344.0,
+      "Fixed Assets": 4000.0,
+      "CWIP": 0.0,
+      "Investments": 210777.0,
+      "Other Assets": 677567.0,
+      "Total Assets": 892344.0
+    },
+    "Mar 2018": {
+      "Equity Capital": 519.0,
+      "Reserves": 109080.0,
+      "Deposits": 788375.0,
+      "Borrowing": 156442.0,
+      "Other Liabilities": 48770.0,
+      "Total Liabilities": 1103186.0,
+      "Fixed Assets": 4008.0,
+      "CWIP": 0.0,
+      "Investments": 238461.0,
+      "Other Assets": 860717.0,
+      "Total Assets": 1103186.0
+    },
+    "Mar 2019": {
+      "Equity Capital": 545.0,
+      "Reserves": 153128.0,
+      "Deposits": 922503.0,
+      "Borrowing": 157733.0,
+      "Other Liabilities": 58898.0,
+      "Total Liabilities": 1292806.0,
+      "Fixed Assets": 4369.0,
+      "CWIP": 0.0,
+      "Investments": 289446.0,
+      "Other Assets": 998991.0,
+      "Total Assets": 1292806.0
+    },
+    "Mar 2020": {
+      "Equity Capital": 548.0,
+      "Reserves": 175810.0,
+      "Deposits": 1146207.0,
+      "Borrowing": 186834.0,
+      "Other Liabilities": 71430.0,
+      "Total Liabilities": 1580830.0,
+      "Fixed Assets": 4776.0,
+      "CWIP": 0.0,
+      "Investments": 389305.0,
+      "Other Assets": 1186750.0,
+      "Total Assets": 1580830.0
+    },
+    "Mar 2021": {
+      "Equity Capital": 551.0,
+      "Reserves": 209259.0,
+      "Deposits": 1333721.0,
+      "Borrowing": 177697.0,
+      "Other Liabilities": 78279.0,
+      "Total Liabilities": 1799507.0,
+      "Fixed Assets": 5248.0,
+      "CWIP": 0.0,
+      "Investments": 438823.0,
+      "Other Assets": 1355435.0,
+      "Total Assets": 1799507.0
+    },
+    "Mar 2022": {
+      "Equity Capital": 555.0,
+      "Reserves": 246772.0,
+      "Deposits": 1558003.0,
+      "Borrowing": 226966.0,
+      "Other Liabilities": 90639.0,
+      "Total Liabilities": 2122934.0,
+      "Fixed Assets": 6432.0,
+      "CWIP": 0.0,
+      "Investments": 449264.0,
+      "Other Assets": 1667238.0,
+      "Total Assets": 2122934.0
+    },
+    "Mar 2023": {
+      "Equity Capital": 558.0,
+      "Reserves": 288880.0,
+      "Deposits": 1882663.0,
+      "Borrowing": 256549.0,
+      "Other Liabilities": 101783.0,
+      "Total Liabilities": 2530432.0,
+      "Fixed Assets": 8431.0,
+      "CWIP": 0.0,
+      "Investments": 511582.0,
+      "Other Assets": 2010419.0,
+      "Total Assets": 2530432.0
+    },
+    "Mar 2024": {
+      "Equity Capital": 760.0,
+      "Reserves": 455636.0,
+      "Deposits": 2376887.0,
+      "Borrowing": 730615.0,
+      "Other Liabilities": 466296.0,
+      "Total Liabilities": 4030194.0,
+      "Fixed Assets": 12604.0,
+      "CWIP": 0.0,
+      "Investments": 1005682.0,
+      "Other Assets": 3011909.0,
+      "Total Assets": 4030194.0
+    },
+    "Mar 2025": {
+      "Equity Capital": 765.0,
+      "Reserves": 521024.0,
+      "Deposits": 2710898.0,
+      "Borrowing": 634606.0,
+      "Other Liabilities": 524817.0,
+      "Total Liabilities": 4392110.0,
+      "Fixed Assets": 15258.0,
+      "CWIP": 0.0,
+      "Investments": 1186473.0,
+      "Other Assets": 3190379.0,
+      "Total Assets": 4392110.0
+    },
+    "Mar 2026": {
+      "Equity Capital": 1539.0,
+      "Reserves": 584520.0,
+      "Deposits": 3099638.0,
+      "Borrowing": 588485.0,
+      "Other Liabilities": 633519.0,
+      "Total Liabilities": 4907701.0,
+      "Fixed Assets": 16492.0,
+      "CWIP": 0.0,
+      "Investments": 1280216.0,
+      "Other Assets": 3610993.0,
+      "Total Assets": 4907701.0
+    },
+    "Sep 2026": {
+      "Equity Capital": 1542.0,
+      "Reserves": 601927.0,
+      "Deposits": 3324146.0,
+      "Borrowing": 594144.0,
+      "Other Liabilities": 644083.0,
+      "Total Liabilities": 5165842.0,
+      "Fixed Assets": 16431.0,
+      "CWIP": 0.0,
+      "Investments": 1356850.0,
+      "Other Assets": 3792561.0,
+      "Total Assets": 5165842.0
+    }
+  },
+  "cash_flow_full": {
+    "Mar 2015": {
+      "Cash from Operating Activity": -21281.0,
+      "Cash from Investing Activity": -800.0,
+      "Cash from Financing Activity": 18694.0,
+      "Net Cash Flow": -3387.0,
+      "Free Cash Flow": -22020.0
+    },
+    "Mar 2016": {
+      "Cash from Operating Activity": -34435.0,
+      "Cash from Investing Activity": -837.0,
+      "Cash from Financing Activity": 37815.0,
+      "Net Cash Flow": 2542.0,
+      "Free Cash Flow": -35301.0
+    },
+    "Mar 2017": {
+      "Cash from Operating Activity": 17282.0,
+      "Cash from Investing Activity": -1146.0,
+      "Cash from Financing Activity": -5893.0,
+      "Net Cash Flow": 10242.0,
+      "Free Cash Flow": 16134.0
+    },
+    "Mar 2018": {
+      "Cash from Operating Activity": 17214.0,
+      "Cash from Investing Activity": -842.0,
+      "Cash from Financing Activity": 57378.0,
+      "Net Cash Flow": 73750.0,
+      "Free Cash Flow": 16377.0
+    },
+    "Mar 2019": {
+      "Cash from Operating Activity": -62872.0,
+      "Cash from Investing Activity": -1503.0,
+      "Cash from Financing Activity": 23131.0,
+      "Net Cash Flow": -41244.0,
+      "Free Cash Flow": -64470.0
+    },
+    "Mar 2020": {
+      "Cash from Operating Activity": -16869.0,
+      "Cash from Investing Activity": -1403.0,
+      "Cash from Financing Activity": 24394.0,
+      "Net Cash Flow": 6122.0,
+      "Free Cash Flow": -18486.0
+    },
+    "Mar 2021": {
+      "Cash from Operating Activity": 42476.0,
+      "Cash from Investing Activity": -1823.0,
+      "Cash from Financing Activity": -7321.0,
+      "Net Cash Flow": 33332.0,
+      "Free Cash Flow": 40796.0
+    },
+    "Mar 2022": {
+      "Cash from Operating Activity": -11960.0,
+      "Cash from Investing Activity": -2051.0,
+      "Cash from Financing Activity": 48124.0,
+      "Net Cash Flow": 34113.0,
+      "Free Cash Flow": -14176.0
+    },
+    "Mar 2023": {
+      "Cash from Operating Activity": 20814.0,
+      "Cash from Investing Activity": -2992.0,
+      "Cash from Financing Activity": 23941.0,
+      "Net Cash Flow": 41762.0,
+      "Free Cash Flow": 17390.0
+    },
+    "Mar 2024": {
+      "Cash from Operating Activity": 19069.0,
+      "Cash from Investing Activity": 16600.0,
+      "Cash from Financing Activity": -3983.0,
+      "Net Cash Flow": 31687.0,
+      "Free Cash Flow": 14882.0
+    },
+    "Mar 2025": {
+      "Cash from Operating Activity": 127242.0,
+      "Cash from Investing Activity": -3651.0,
+      "Cash from Financing Activity": -102478.0,
+      "Net Cash Flow": 21113.0,
+      "Free Cash Flow": 123267.0
+    },
+    "Mar 2026": {
+      "Cash from Operating Activity": 113506.0,
+      "Cash from Investing Activity": 7477.0,
+      "Cash from Financing Activity": -59005.0,
+      "Net Cash Flow": 61978.0,
+      "Free Cash Flow": 110144.0
+    }
+  },
+  "shareholding_full": {
+    "Dec 2023": {
+      "FIIs": 52.31,
+      "DIIs": 30.54,
+      "Government": 0.17,
+      "Public": 16.98,
+      "No. of Shareholders": 3018247.0
+    },
+    "Mar 2024": {
+      "FIIs": 47.83,
+      "DIIs": 33.33,
+      "Government": 0.18,
+      "Public": 18.64,
+      "No. of Shareholders": 4121815.0
+    },
+    "Jun 2024": {
+      "FIIs": 47.17,
+      "DIIs": 35.2,
+      "Government": 0.18,
+      "Public": 17.44,
+      "No. of Shareholders": 3664325.0
+    },
+    "Sep 2024": {
+      "FIIs": 48.02,
+      "DIIs": 35.05,
+      "Government": 0.18,
+      "Public": 16.75,
+      "No. of Shareholders": 3921910.0
+    },
+    "Dec 2024": {
+      "FIIs": 49.21,
+      "DIIs": 34.37,
+      "Government": 0.18,
+      "Public": 16.23,
+      "No. of Shareholders": 3924442.0
+    },
+    "Mar 2025": {
+      "FIIs": 48.3,
+      "DIIs": 35.68,
+      "Government": 0.18,
+      "Public": 15.84,
+      "No. of Shareholders": 3829146.0
+    },
+    "Jun 2025": {
+      "FIIs": 48.84,
+      "DIIs": 35.77,
+      "Government": 0.18,
+      "Public": 15.19,
+      "No. of Shareholders": 3725911.0
+    },
+    "Sep 2025": {
+      "FIIs": 48.38,
+      "DIIs": 36.07,
+      "Government": 0.18,
+      "Public": 15.33,
+      "No. of Shareholders": 3701272.0
+    },
+    "Dec 2025": {
+      "FIIs": 47.67,
+      "DIIs": 37.0,
+      "Government": 0.18,
+      "Public": 15.11,
+      "No. of Shareholders": 3650087.0
+    },
+    "Mar 2026": {
+      "FIIs": 44.05,
+      "DIIs": 40.14,
+      "Government": 0.18,
+      "Public": 15.64,
+      "No. of Shareholders": 4230425.0
+    },
+    "Jun 2026": {
+      "FIIs": 41.82,
+      "DIIs": 41.75,
+      "Government": 0.18,
+      "Public": 16.27,
+      "No. of Shareholders": 4532753.0
+    },
+    "Sep 2026": {
+      "FIIs": 39.39,
+      "DIIs": 43.44,
+      "Government": 0.19,
+      "Public": 16.96,
+      "No. of Shareholders": 4807998.0
+    }
+  },
+  "profit_loss": {
+    "Mar 2023": {
+      "Revenue": 170754.0,
+      "Revenue growth": 26.0,
+      "Interest": 77780.0,
+      "Expenses": 63042.0,
+      "Financing Profit": 29932.0,
+      "Financing Margin %": 18.0,
+      "Other Income": 33912.0,
+      "Depreciation": 2345.0,
+      "Profit before tax": 61498.0,
+      "Tax %": 25.0,
+      "Net Profit": 46149.0,
+      "EPS in Rs": 41.22,
+      "Dividend Payout %": 23.0
+    },
+    "Mar 2024": {
+      "Revenue": 283649.0,
+      "Revenue growth": 66.0,
+      "Interest": 154139.0,
+      "Expenses": 174196.0,
+      "Financing Profit": -44685.0,
+      "Financing Margin %": -16.0,
+      "Other Income": 124346.0,
+      "Depreciation": 3092.0,
+      "Profit before tax": 76569.0,
+      "Tax %": 15.0,
+      "Net Profit": 65446.0,
+      "EPS in Rs": 42.16,
+      "Dividend Payout %": 23.0
+    },
+    "Mar 2025": {
+      "Revenue": 336367.0,
+      "Revenue growth": 19.0,
+      "Interest": 183894.0,
+      "Expenses": 186974.0,
+      "Financing Profit": -34501.0,
+      "Financing Margin %": -10.0,
+      "Other Income": 134548.0,
+      "Depreciation": 3805.0,
+      "Profit before tax": 96242.0,
+      "Tax %": 24.0,
+      "Net Profit": 73440.0,
+      "EPS in Rs": 46.26,
+      "Dividend Payout %": 24.0
+    },
+    "Mar 2026": {
+      "Revenue": 348615.0,
+      "Revenue growth": 4.0,
+      "Interest": 185491.0,
+      "Expenses": 203635.0,
+      "Financing Profit": -40511.0,
+      "Financing Margin %": -12.0,
+      "Other Income": 146848.0,
+      "Depreciation": 4195.0,
+      "Profit before tax": 102141.0,
+      "Tax %": 22.0,
+      "Net Profit": 79219.0,
+      "EPS in Rs": 49.39,
+      "Dividend Payout %": 31.0
+    },
+    "TTM": {
+      "Revenue": 359956.0,
+      "Revenue growth": 4.0,
+      "Interest": 189335.0,
+      "Expenses": 206493.0,
+      "Financing Profit": -35871.0,
+      "Financing Margin %": -10.0,
+      "Other Income": 146360.0,
+      "Depreciation": 0.0,
+      "Profit before tax": 110488.0,
+      "Tax %": 0.0,
+      "Net Profit": 83685.0,
+      "EPS in Rs": 52.02,
+      "Dividend Payout %": 0.0
+    }
+  },
+  "balance_sheet": {
+    "Mar 2023": {
+      "Equity Capital": 558.0,
+      "Reserves": 288880.0,
+      "Deposits": 1882663.0,
+      "Borrowing": 256549.0,
+      "Other Liabilities": 101783.0,
+      "Total Liabilities": 2530432.0,
+      "Fixed Assets": 8431.0,
+      "CWIP": 0.0,
+      "Investments": 511582.0,
+      "Other Assets": 2010419.0,
+      "Total Assets": 2530432.0
+    },
+    "Mar 2024": {
+      "Equity Capital": 760.0,
+      "Reserves": 455636.0,
+      "Deposits": 2376887.0,
+      "Borrowing": 730615.0,
+      "Other Liabilities": 466296.0,
+      "Total Liabilities": 4030194.0,
+      "Fixed Assets": 12604.0,
+      "CWIP": 0.0,
+      "Investments": 1005682.0,
+      "Other Assets": 3011909.0,
+      "Total Assets": 4030194.0
+    },
+    "Mar 2025": {
+      "Equity Capital": 765.0,
+      "Reserves": 521024.0,
+      "Deposits": 2710898.0,
+      "Borrowing": 634606.0,
+      "Other Liabilities": 524817.0,
+      "Total Liabilities": 4392110.0,
+      "Fixed Assets": 15258.0,
+      "CWIP": 0.0,
+      "Investments": 1186473.0,
+      "Other Assets": 3190379.0,
+      "Total Assets": 4392110.0
+    },
+    "Mar 2026": {
+      "Equity Capital": 1539.0,
+      "Reserves": 584520.0,
+      "Deposits": 3099638.0,
+      "Borrowing": 588485.0,
+      "Other Liabilities": 633519.0,
+      "Total Liabilities": 4907701.0,
+      "Fixed Assets": 16492.0,
+      "CWIP": 0.0,
+      "Investments": 1280216.0,
+      "Other Assets": 3610993.0,
+      "Total Assets": 4907701.0
+    },
+    "Sep 2026": {
+      "Equity Capital": 1542.0,
+      "Reserves": 601927.0,
+      "Deposits": 3324146.0,
+      "Borrowing": 594144.0,
+      "Other Liabilities": 644083.0,
+      "Total Liabilities": 5165842.0,
+      "Fixed Assets": 16431.0,
+      "CWIP": 0.0,
+      "Investments": 1356850.0,
+      "Other Assets": 3792561.0,
+      "Total Assets": 5165842.0
+    }
+  },
+  "cash_flow": {
+    "Mar 2022": {
+      "Cash from Operating Activity": -11960.0,
+      "Cash from Investing Activity": -2051.0,
+      "Cash from Financing Activity": 48124.0,
+      "Net Cash Flow": 34113.0,
+      "Free Cash Flow": -14176.0
+    },
+    "Mar 2023": {
+      "Cash from Operating Activity": 20814.0,
+      "Cash from Investing Activity": -2992.0,
+      "Cash from Financing Activity": 23941.0,
+      "Net Cash Flow": 41762.0,
+      "Free Cash Flow": 17390.0
+    },
+    "Mar 2024": {
+      "Cash from Operating Activity": 19069.0,
+      "Cash from Investing Activity": 16600.0,
+      "Cash from Financing Activity": -3983.0,
+      "Net Cash Flow": 31687.0,
+      "Free Cash Flow": 14882.0
+    },
+    "Mar 2025": {
+      "Cash from Operating Activity": 127242.0,
+      "Cash from Investing Activity": -3651.0,
+      "Cash from Financing Activity": -102478.0,
+      "Net Cash Flow": 21113.0,
+      "Free Cash Flow": 123267.0
+    },
+    "Mar 2026": {
+      "Cash from Operating Activity": 113506.0,
+      "Cash from Investing Activity": 7477.0,
+      "Cash from Financing Activity": -59005.0,
+      "Net Cash Flow": 61978.0,
+      "Free Cash Flow": 110144.0
+    }
+  },
+  "shareholding": {
+    "Dec 2025": {
+      "FIIs": 47.67,
+      "DIIs": 37.0,
+      "Government": 0.18,
+      "Public": 15.11,
+      "No. of Shareholders": 3650087.0
+    },
+    "Mar 2026": {
+      "FIIs": 44.05,
+      "DIIs": 40.14,
+      "Government": 0.18,
+      "Public": 15.64,
+      "No. of Shareholders": 4230425.0
+    },
+    "Jun 2026": {
+      "FIIs": 41.82,
+      "DIIs": 41.75,
+      "Government": 0.18,
+      "Public": 16.27,
+      "No. of Shareholders": 4532753.0
+    },
+    "Sep 2026": {
+      "FIIs": 39.39,
+      "DIIs": 43.44,
+      "Government": 0.19,
+      "Public": 16.96,
+      "No. of Shareholders": 4807998.0
+    }
+  },
+  "statutory_context": {
+    "available": true,
+    "screener_pros": [
+      "Company has delivered good profit growth of 18.9% CAGR over last 5 years",
+      "Company has been maintaining a healthy dividend payout of 26.1%",
+      "Company's median sales growth is 16.3% of last 10 years"
+    ],
+    "screener_cons": [
+      "Company has low interest coverage ratio.",
+      "Contingent liabilities of Rs.35,61,957 Cr.",
+      "Earnings include an other income of Rs.1,46,360 Cr."
+    ],
+    "recent_statutory_filings": [
+      "Announcement under Regulation 30 (LODR)-Change in Management7 Dec- HDFC Bank senior management member Rakesh Singh resigns effective February 28, 2027, to pursue other interests. (https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=23ca8487-b83b-415e-8d65-2d89771b9ba7.pdf)",
+      "Announcement under Regulation 30 (LODR)-Change in Management30 Nov- CFO Srinivasan Vaidyanathan superannuated Nov 30, 2026; Puneet Sharma becomes HDFC Bank CFO from Dec 1. (https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=8e7b8326-b1a4-4195-bc42-788b891b4f00.pdf)",
+      "Announcement under Regulation 30 (LODR)-Allotment of ESOP / ESPS30 Nov- HDFC Bank allots 11,94,520 equity shares under ESOP/RSU on Nov 30, 2026; paid-up capital rises to 15,43,50,18,266 shares. (https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=5dbcde80-76ca-425c-bb59-3ea8ce8fa629.pdf)",
+      "Newspaper Publication Regarding Special Window For Transfer And Dematerialisation Of Physical Shares Of HDFC Bank Limited27 Nov (https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=f2309ded-112f-4e57-9d7b-b4634d79834a.pdf)",
+      "Announcement under Regulation 30 (LODR)-Change in Directorate25 Nov- HDFC Bank reappoints Harsh Kumar Bhanwala as Independent Director for 5 years from Jan 25, 2027. (https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=74191bfa-12e0-4cc3-9e25-56875f02c1a5.pdf)",
+      "Annual Report 2026 (https://www.bseindia.com/xml-data/corpfiling/AttachHis/7d621500-082a-4342-b98d-ba677d3890c5.pdf)",
+      "Annual Report 2025 (https://www.bseindia.com/xml-data/corpfiling/AttachHis/411e22d2-0720-4cec-b659-9ccd639f0f1a.pdf)",
+      "Annual Report 2024 (https://www.bseindia.com/xml-data/corpfiling/AttachHis/2160dea5-d49e-4409-83a4-c2b111a3bd12.pdf)",
+      "Annual Report 2023 (https://www.bseindia.com/xml-data/corpfiling/AttachHis/0fb0e6bd-7110-44c3-a750-76933ddf105c.pdf)",
+      "Annual Report 2022 (https://www.bseindia.com/bseplus/AnnualReport/500180/73256500180.pdf)",
+      "Annual Report 2021 (https://www.bseindia.com/bseplus/AnnualReport/500180/68609500180.pdf)",
+      "Annual Report 2020 (https://www.bseindia.com/bseplus/AnnualReport/500180/5001800320.pdf)",
+      "Annual Report 2019 (https://www.bseindia.com/bseplus/AnnualReport/500180/5001800319.pdf)",
+      "Annual Report 2018 (https://www.bseindia.com/bseplus/AnnualReport/500180/5001800318.pdf)",
+      "Annual Report 2017 (https://www.bseindia.com/bseplus/AnnualReport/500180/5001800317.pdf)"
+    ]
+  }
+}

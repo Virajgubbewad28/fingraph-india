@@ -61,19 +61,33 @@ play_wipe = st.session_state["just_toggled_theme"]
 st.session_state["just_toggled_theme"] = False
 
 
-@st.cache_data(ttl=900, show_spinner=False)
+@st.cache_resource(show_spinner=False)
+def _cached_research_graph():
+    return build_research_graph()
+
+
+@st.cache_data(ttl=300, max_entries=1, show_spinner=False)
 def _cached_market_pulse():
     return fetch_nse_market_pulse()
 
 
-@st.cache_data(ttl=900, show_spinner=False)
+@st.cache_data(ttl=120, max_entries=4, show_spinner=False)
+def _cached_recent_coverage(limit: int = 12):
+    return get_recent_cached_coverage(limit=limit)
+
+
+@st.cache_data(ttl=900, max_entries=12, show_spinner=False)
 def _cached_run_pipeline(clean_ticker: str):
-    graph = build_research_graph()
-    final_state = graph.invoke({"ticker": clean_ticker})
-    pdf_bytes = generate_institutional_pdf(final_state)
-    return final_state, pdf_bytes
+    return _cached_research_graph().invoke({"ticker": clean_ticker})
 
 
+@st.cache_data(ttl=900, max_entries=8, show_spinner=False)
+def _cached_pdf_bytes(clean_ticker: str) -> bytes:
+    final_state = _cached_run_pipeline(clean_ticker)
+    return generate_institutional_pdf(final_state)
+
+
+@st.cache_data(show_spinner=False)
 def _get_logo_b64():
     for name in ("logo.png", "logo.jpg", "logo.jpeg"):
         p = BASE_DIR / "assets" / name
@@ -804,6 +818,7 @@ def _flow_badge(val):
     return "slate", "0.0% Unchanged"
 
 
+@st.cache_data(ttl=3600, max_entries=64, show_spinner=False)
 def _logo_badge_html(symbol: str, size_px: int = 28, radius_px: int = 6) -> str:
     uri = get_logo_data_uri(symbol)
     if not uri:
@@ -987,7 +1002,7 @@ with st.sidebar:
                 st.rerun()
 
     sb_wl = get_watchlist(user_key)
-    sb_snaps = get_watchlist_snapshots(sb_wl[:6], get_recent_cached_coverage(limit=12))
+    sb_snaps = get_watchlist_snapshots(sb_wl[:6], _cached_recent_coverage(limit=12))
     st.markdown(
         f'<div style="display:flex;justify-content:space-between;align-items:center;font-size:0.69rem;font-weight:600;color:{T["text_muted"]};text-transform:uppercase;letter-spacing:0.06em;margin:8px 2px 6px 2px;padding:10px 0 4px 0;line-height:1.4;border-top:1px solid {T["border"]};">'
         f'<span>Watchlist</span><span class="mono">{len(sb_wl)}</span></div>',
@@ -1036,9 +1051,9 @@ if st.session_state.get("pending_ticker"):
         st.write("Step 2: Computing 10-Point Due Diligence, Piotroski F-Score, and DVM rating...")
         st.write("Step 3: Synthesizing Bull vs. Bear debate and compiling 5-page institutional PDF report...")
         try:
-            final_state, pdf_bytes = _cached_run_pipeline(run_sym)
+            final_state = _cached_run_pipeline(run_sym)
+            _cached_recent_coverage.clear()
             st.session_state["research_result"] = final_state
-            st.session_state["research_pdf"] = pdf_bytes
             st.session_state["active_section"] = "Overview & Memo"
             status.update(
                 label=f"Analysis ready for {final_state['company_name']} ({run_sym})",
@@ -1060,7 +1075,7 @@ if st.session_state["active_section"] == "Compare Equities":
     render_compare_view(T=T, is_dark=is_dark, logo_badge_fn=_logo_badge_html, fmt_fn=_fmt, trigger_analysis_fn=_trigger_analysis, user_key=user_key)
 elif st.session_state["active_section"] == "Home" or "research_result" not in st.session_state:
     render_home_desk(
-        T=T, is_dark=is_dark, pulse_data=_cached_market_pulse(), recent_cov=get_recent_cached_coverage(limit=8),
+        T=T, is_dark=is_dark, pulse_data=_cached_market_pulse(), recent_cov=_cached_recent_coverage(limit=8),
         logo_badge_fn=_logo_badge_html, fmt_fn=_fmt, trigger_analysis_fn=_trigger_analysis, user_key=user_key,
     )
 
@@ -1070,7 +1085,6 @@ elif st.session_state["active_section"] == "Home" or "research_result" not in st
 # =============================================================================
 else:
     res = st.session_state["research_result"]
-    pdf_bytes = st.session_state.get("research_pdf")
     m = res["market_data"]
     c = res["computed_metrics"]
     t = res["financial_tables"]
@@ -1108,15 +1122,14 @@ else:
             added = toggle_watchlist(res["ticker"], user_key)
             st.toast(f"{'Added' if added else 'Removed'} {res['ticker']} {'to' if added else 'from'} Watchlist")
             st.rerun()
-        if pdf_bytes:
-            st.download_button(
-                label="Export PDF Report",
-                data=pdf_bytes,
-                file_name=f"{res['ticker']}_Equity_Research_Report.pdf",
-                mime="application/pdf",
-                type="primary",
-                use_container_width=True,
-            )
+        st.download_button(
+            label="Export PDF Report",
+            data=lambda t=res["ticker"]: _cached_pdf_bytes(t),
+            file_name=f"{res['ticker']}_Equity_Research_Report.pdf",
+            mime="application/pdf",
+            type="primary",
+            use_container_width=True,
+        )
 
     if not m.get("telemetry_available"):
         st.warning("Live price telemetry is currently unavailable for this ticker. Displaying Fundamental & Due Diligence metrics.")
