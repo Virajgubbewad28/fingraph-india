@@ -57,6 +57,8 @@ def _resolve_isin(symbol: str, isin: str = None) -> str:
     sym = symbol.upper().strip()
     if isin and ISIN_PATTERN.match(isin.strip().upper()):
         return isin.strip().upper()
+    if sym in KNOWN_ISINS:
+        return KNOWN_ISINS[sym]
     try:
         from core.data_engine.screener_scraper import verify_nse_symbol
         meta = verify_nse_symbol(sym)
@@ -65,7 +67,7 @@ def _resolve_isin(symbol: str, isin: str = None) -> str:
             return cand
     except Exception:
         pass
-    return KNOWN_ISINS.get(sym, "")
+    return ""
 
 
 def _is_safe_svg(text: str) -> bool:

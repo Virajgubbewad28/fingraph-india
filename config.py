@@ -16,13 +16,15 @@ FILINGS_DIR.mkdir(parents=True, exist_ok=True)
 _SEED_DIR = BASE_DIR / "assets" / "seed_cache"
 if _SEED_DIR.exists():
     import shutil as _shutil
-    for _sf in _SEED_DIR.iterdir():
-        _dst = CACHE_DIR / _sf.name
-        if _sf.is_file() and not _dst.exists():
-            try:
-                _shutil.copy2(_sf, _dst)
-            except Exception:
-                pass
+    for _sf in _SEED_DIR.rglob("*"):
+        if _sf.is_file():
+            _dst = CACHE_DIR / _sf.relative_to(_SEED_DIR)
+            if not _dst.exists():
+                try:
+                    _dst.parent.mkdir(parents=True, exist_ok=True)
+                    _shutil.copy2(_sf, _dst)
+                except Exception:
+                    pass
 
 
 def get_secret(key: str, default: str = "") -> str:
