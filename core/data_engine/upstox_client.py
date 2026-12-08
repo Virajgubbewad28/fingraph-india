@@ -159,10 +159,43 @@ def compute_technical_telemetry(symbol: str, isin: str = None) -> dict:
         company_name = meta.get("name", symbol)
 
     if not isin:
-        return _unavailable_telemetry(symbol, company_name, None, "ISIN unavailable for market telemetry.")
+        try:
+            from core.data_engine.logo_fetcher import KNOWN_ISINS
+            isin = KNOWN_ISINS.get(symbol)
+        except Exception:
+            pass
 
-    instrument_key = f"NSE_EQ|{isin}"
-    df, status = fetch_historical_candles(instrument_key, symbol, days=400)
+    if not isin:
+        tok = get_secret("UPSTOX_ACCESS_TOKEN")
+        if tok:
+            try:
+                sr = requests.get(
+                    "https://api.upstox.com/v2/instruments/search",
+                    headers={"Accept": "application/json", "Authorization": f"Bearer {tok}"},
+                    params={"query": symbol, "exchanges": "NSE", "segments": "EQ", "records": 10},
+                    timeout=6,
+                )
+                if sr.status_code == 200:
+                    for item in sr.json().get("data") or []:
+                        if str(item.get("trading_symbol", "")).upper() == symbol and item.get("isin"):
+                            isin = str(item["isin"]).strip().upper()
+                            company_name = item.get("name") or company_name
+                            break
+            except Exception:
+                pass
+
+    instrument_key = f"NSE_EQ|{isin}" if isin else ""
+    if isin:
+        df, status = fetch_historical_candles(instrument_key, symbol, days=400)
+    else:
+        cache_csv = safe_cache_path(CACHE_DIR, f"{symbol}_ohlcv.csv")
+        if cache_csv.exists():
+            df = pd.read_csv(cache_csv)
+            df["timestamp"] = pd.to_datetime(df["timestamp"])
+            df = df.sort_values("timestamp").reset_index(drop=True)
+            status = "CACHED"
+        else:
+            return _unavailable_telemetry(symbol, company_name, None, "ISIN unavailable for market telemetry.")
 
     if df.empty or len(df) < 15:
         return _unavailable_telemetry(

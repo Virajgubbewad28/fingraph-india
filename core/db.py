@@ -132,7 +132,11 @@ def db_get_report(ticker: str, max_age_hours: float = 4.0) -> Optional[Dict[str,
                 )
                 row = cur.fetchone()
                 if row and row[0] and (row[1] is None or float(row[1]) <= max_age_hours):
-                    return row[0] if isinstance(row[0], dict) else json.loads(row[0])
+                    data = row[0] if isinstance(row[0], dict) else json.loads(row[0])
+                    m_ok = (data.get("market_data") or {}).get("telemetry_available")
+                    c_ok = (data.get("computed_metrics") or {}).get("fundamentals_available")
+                    if m_ok and c_ok:
+                        return data
     except Exception:
         return None
     return None
@@ -143,7 +147,7 @@ def db_save_report(ticker: str, final_state: Dict[str, Any]) -> bool:
         return False
     m = final_state.get("market_data") or {}
     c = final_state.get("computed_metrics") or {}
-    if not (m.get("telemetry_available") or c.get("fundamentals_available")):
+    if not (m.get("telemetry_available") and c.get("fundamentals_available")):
         return False
     try:
         payload = json.dumps(_sanitize_json(final_state), allow_nan=False)
