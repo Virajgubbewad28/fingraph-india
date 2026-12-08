@@ -104,6 +104,19 @@ def _trigger_google_login() -> None:
     )
 
 
+def _set_prelogin_view(view: str) -> None:
+    st.session_state["prelogin_view"] = view
+
+
+def _toggle_prelogin_theme() -> None:
+    st.session_state["theme"] = "light" if st.session_state.get("theme") == "dark" else "dark"
+
+
+def _enter_guest_mode() -> None:
+    st.session_state["auth_mode"] = "guest"
+    st.session_state["user_email"] = "guest"
+
+
 def _render_auth_screen(is_dark: bool, logo: str) -> None:
     right_bg = "#0B1120" if is_dark else "#F8FAFC"
     card_bg = "#111827" if is_dark else "#FFFFFF"
@@ -226,17 +239,13 @@ def _render_auth_screen(is_dark: bool, logo: str) -> None:
         )
         b_pad, b_col, _ = st.columns([0.5, 2.2, 4.0])
         with b_col:
-            if st.button("← Back to Landing", key="auth_back_btn"):
-                st.session_state["prelogin_view"] = "landing"
-                st.rerun()
+            st.button("← Back to Landing", key="auth_back_btn", on_click=_set_prelogin_view, args=("landing",))
 
     with right_col:
         _, t_col = st.columns([4.5, 1.2])
         with t_col:
             st.markdown('<div style="height:18px;"></div>', unsafe_allow_html=True)
-            if st.button("Light" if is_dark else "Dark", key="auth_theme_btn"):
-                st.session_state["theme"] = "light" if is_dark else "dark"
-                st.rerun()
+            st.button("Light" if is_dark else "Dark", key="auth_theme_btn", on_click=_toggle_prelogin_theme)
 
         st.markdown('<div style="height:14vh;"></div>', unsafe_allow_html=True)
         _, mid_c, _ = st.columns([0.9, 3.6, 0.9])
@@ -261,10 +270,7 @@ def _render_auth_screen(is_dark: bool, logo: str) -> None:
                     f'<div style="flex:1;height:1px;background:{card_bd};"></div><span>or</span><div style="flex:1;height:1px;background:{card_bd};"></div></div>'
                 )
 
-                if st.button("Continue as Guest (Live Demo)", key="auth_guest_btn", type="primary", use_container_width=True):
-                    st.session_state["auth_mode"] = "guest"
-                    st.session_state["user_email"] = "guest"
-                    st.rerun()
+                st.button("Continue as Guest (Live Demo)", key="auth_guest_btn", type="primary", use_container_width=True, on_click=_enter_guest_mode)
 
                 _html(
                     f'<div style="text-align:center;font-size:12px;color:{muted};margin-top:10px;">'
@@ -338,17 +344,11 @@ def _render_landing_page(is_dark: bool, logo: str) -> None:
             '</div>'
         )
     with n_theme:
-        if st.button("Light" if is_dark else "Dark", key="lp_theme", use_container_width=True):
-            st.session_state["theme"] = "light" if is_dark else "dark"
-            st.rerun()
+        st.button("Light" if is_dark else "Dark", key="lp_theme", use_container_width=True, on_click=_toggle_prelogin_theme)
     with n_in:
-        if st.button("Sign In", key="lp_signin", use_container_width=True):
-            st.session_state["prelogin_view"] = "auth"
-            st.rerun()
+        st.button("Sign In", key="lp_signin", use_container_width=True, on_click=_set_prelogin_view, args=("auth",))
     with n_start:
-        if st.button("Get Started", key="lp_get_started", type="primary", use_container_width=True):
-            st.session_state["prelogin_view"] = "auth"
-            st.rerun()
+        st.button("Get Started", key="lp_get_started", type="primary", use_container_width=True, on_click=_set_prelogin_view, args=("auth",))
 
     # 2. Live NSE Market Pulse Ribbon
     pulse = _fetch_landing_pulse()
@@ -390,14 +390,9 @@ def _render_landing_page(is_dark: bool, logo: str) -> None:
         )
         c1, c2 = st.columns([1, 1], gap="small")
         with c1:
-            if st.button("Sign In with Google", key="lp_hero_google", type="primary", use_container_width=True):
-                st.session_state["prelogin_view"] = "auth"
-                st.rerun()
+            st.button("Sign In with Google", key="lp_hero_google", type="primary", use_container_width=True, on_click=_set_prelogin_view, args=("auth",))
         with c2:
-            if st.button("Explore Guest Demo", key="lp_hero_guest", use_container_width=True):
-                st.session_state["auth_mode"] = "guest"
-                st.session_state["user_email"] = "guest"
-                st.rerun()
+            st.button("Explore Guest Demo", key="lp_hero_guest", use_container_width=True, on_click=_enter_guest_mode)
 
         _html(
             f'<div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;font-size:12.5px;color:{T["muted"]};">'

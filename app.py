@@ -913,26 +913,51 @@ def _render_screener_table(title: str, table_dict: dict, unit_label: str = "Figu
     st.markdown(table_html, unsafe_allow_html=True)
 
 
-def _trigger_analysis(ticker: str):
+def _trigger_analysis(ticker: str, rerun: bool = True):
     try:
         clean = sanitize_ticker(ticker)
     except ValueError as err:
         st.session_state["security_notice"] = str(err)
-        st.rerun()
+        if rerun:
+            st.rerun(scope="app")
         return
 
     allowed, limit_msg, updated_ts = check_rate_limit(st.session_state.get("request_timestamps", []))
     st.session_state["request_timestamps"] = updated_ts
     if not allowed:
         st.session_state["security_notice"] = limit_msg
-        st.rerun()
+        if rerun:
+            st.rerun(scope="app")
         return
 
     st.session_state["security_notice"] = None
     st.session_state["selected_ticker"] = clean
     st.session_state["pending_ticker"] = clean
     st.session_state["active_section"] = "Overview & Memo"
-    st.rerun()
+    if rerun:
+        st.rerun(scope="app")
+
+
+def _set_active_section(sec: str):
+    st.session_state["active_section"] = sec
+
+
+def _toggle_theme_cb():
+    st.session_state["theme"] = "light" if st.session_state.get("theme") == "dark" else "dark"
+    st.session_state["theme_anim_seq"] = st.session_state.get("theme_anim_seq", 0) + 1
+    st.session_state["just_toggled_theme"] = True
+
+
+def _toggle_hdr_wl_cb(sym: str, ukey: str):
+    added = toggle_watchlist(sym, ukey)
+    st.toast(f"{'Added' if added else 'Removed'} {sym} {'to' if added else 'from'} Watchlist")
+
+
+def _on_sb_search():
+    q = str(st.session_state.get("sb_quick_search", "")).upper().strip()
+    if q and q != st.session_state.get("_last_sb_q", ""):
+        st.session_state["_last_sb_q"] = q
+        _trigger_analysis(q, rerun=False)
 
 
 logo_b64 = _get_logo_b64()
@@ -953,16 +978,14 @@ with st.sidebar:
         unsafe_allow_html=True,
     )
 
-    # Slim Stitch Enter-to-Search input (no oversized blue sidebar button)
-    sb_q = st.text_input(
+    # Slim Stitch Enter-to-Search input (single-pass on_change callback)
+    st.text_input(
         "Search NSE",
         label_visibility="collapsed",
         placeholder="Search NSE ticker...",
         key="sb_quick_search",
-    ).upper().strip()
-    if sb_q and sb_q != st.session_state.get("_last_sb_q", ""):
-        st.session_state["_last_sb_q"] = sb_q
-        _trigger_analysis(sb_q)
+        on_change=_on_sb_search,
+    )
 
     user_key = st.session_state.get("user_email", "guest")
 
@@ -978,9 +1001,15 @@ with st.sidebar:
     }
     for item in ["Home", "Compare Equities"]:
         is_active = st.session_state["active_section"] == item
-        if st.button(item, icon=NAV_ICONS[item], key=f"nav_{item}", type="primary" if is_active else "secondary", use_container_width=True):
-            st.session_state["active_section"] = item
-            st.rerun()
+        st.button(
+            item,
+            icon=NAV_ICONS[item],
+            key=f"nav_{item}",
+            type="primary" if is_active else "secondary",
+            use_container_width=True,
+            on_click=_set_active_section,
+            args=(item,),
+        )
 
     if "research_result" in st.session_state:
         act_res = st.session_state["research_result"]
@@ -1003,9 +1032,15 @@ with st.sidebar:
             "Statutory Disclosures",
         ]:
             is_active = st.session_state["active_section"] == item
-            if st.button(item, icon=NAV_ICONS[item], key=f"nav_{item}", type="primary" if is_active else "secondary", use_container_width=True):
-                st.session_state["active_section"] = item
-                st.rerun()
+            st.button(
+                item,
+                icon=NAV_ICONS[item],
+                key=f"nav_{item}",
+                type="primary" if is_active else "secondary",
+                use_container_width=True,
+                on_click=_set_active_section,
+                args=(item,),
+            )
 
     sb_wl = get_watchlist(user_key)
     sb_snaps = get_watchlist_snapshots(sb_wl[:6], _cached_recent_coverage(limit=12))
@@ -1018,21 +1053,24 @@ with st.sidebar:
         w_sym = snap["symbol"]
         w_chg = snap.get("day_change_pct")
         w_lbl = f"{w_sym:<11} {w_chg:+.2f}%" if w_chg is not None else w_sym
-        if st.button(w_lbl, key=f"sb_wl_{w_sym}", type="secondary", use_container_width=True):
-            _trigger_analysis(w_sym)
+        st.button(
+            w_lbl,
+            key=f"sb_wl_{w_sym}",
+            type="secondary",
+            use_container_width=True,
+            on_click=_trigger_analysis,
+            args=(w_sym, False),
+        )
 
     # Stitch Stacked Sidebar Footer (Dark Mode + Guest/Account Chip)
-    if st.button(
+    st.button(
         "Light Mode" if is_dark else "Dark Mode",
         icon=":material/light_mode:" if is_dark else ":material/dark_mode:",
         key="theme_toggle",
         type="secondary",
         use_container_width=True,
-    ):
-        st.session_state["theme"] = "light" if is_dark else "dark"
-        st.session_state["theme_anim_seq"] += 1
-        st.session_state["just_toggled_theme"] = True
-        st.rerun()
+        on_click=_toggle_theme_cb,
+    )
 
     auth_mode = st.session_state.get("auth_mode", "guest")
     acct_lbl = "Guest Mode • Sign In" if auth_mode == "guest" else f"{str(user_key)[:16]} • Sign Out"
@@ -1128,10 +1166,14 @@ else:
     with btn_col:
         st.markdown('<div style="height:6px;"></div>', unsafe_allow_html=True)
         wl_lbl = "✓ Watching" if is_in_watchlist(res["ticker"], user_key) else "+ Watchlist"
-        if st.button(wl_lbl, key=f"hdr_wl_{res['ticker']}", type="secondary", use_container_width=True):
-            added = toggle_watchlist(res["ticker"], user_key)
-            st.toast(f"{'Added' if added else 'Removed'} {res['ticker']} {'to' if added else 'from'} Watchlist")
-            st.rerun()
+        st.button(
+            wl_lbl,
+            key=f"hdr_wl_{res['ticker']}",
+            type="secondary",
+            use_container_width=True,
+            on_click=_toggle_hdr_wl_cb,
+            args=(res["ticker"], user_key),
+        )
         st.download_button(
             label="Export PDF Report",
             data=lambda t=res["ticker"]: _cached_pdf_bytes(t),
@@ -1404,49 +1446,53 @@ else:
         with cg4:
             _render_card("Return on Equity", f"ROE: {_fmt(c.get('roe_pct'), '%')}", f"ROCE: {_fmt(c.get('roce_pct'), '%')}")
 
-        fin_opts = ["Annual P&L", "Balance Sheet", "Cash Flows", "Shareholding Pattern"]
-        fin_sel = st.segmented_control(
-            "Financial Statement",
-            options=fin_opts,
-            default=st.session_state.get("_fin_tab", "Annual P&L"),
-            selection_mode="single",
-            label_visibility="collapsed",
-            key="fin_stmt_tabs",
-        )
-        if fin_sel:
-            st.session_state["_fin_tab"] = fin_sel
-        else:
-            fin_sel = st.session_state.get("_fin_tab", "Annual P&L")
+        @st.fragment
+        def _render_financial_tabs(tables: dict):
+            fin_opts = ["Annual P&L", "Balance Sheet", "Cash Flows", "Shareholding Pattern"]
+            fin_sel = st.segmented_control(
+                "Financial Statement",
+                options=fin_opts,
+                default=st.session_state.get("_fin_tab", "Annual P&L"),
+                selection_mode="single",
+                label_visibility="collapsed",
+                key="fin_stmt_tabs",
+            )
+            if fin_sel:
+                st.session_state["_fin_tab"] = fin_sel
+            else:
+                fin_sel = st.session_state.get("_fin_tab", "Annual P&L")
 
-        if fin_sel == "Annual P&L":
-            _render_screener_table(
-                "Profit & Loss Statement",
-                t.get("profit_loss", {}),
-                unit_label="Consolidated Figures in Rs. Crores",
-                bold_keywords=["Sales", "Revenue", "Operating Profit", "Profit before tax", "Net Profit", "EPS"],
-            )
-        elif fin_sel == "Balance Sheet":
-            _render_screener_table(
-                "Balance Sheet",
-                t.get("balance_sheet", {}),
-                unit_label="Figures in Rs. Crores",
-                bold_keywords=["Equity Capital", "Reserves", "Borrowings", "Total Liabilities", "Total Assets"],
-            )
-        elif fin_sel == "Cash Flows":
-            _render_screener_table(
-                "Cash Flow Statement",
-                t.get("cash_flow", {}),
-                unit_label="Figures in Rs. Crores",
-                bold_keywords=["Cash from Operating Activity", "Net Cash Flow"],
-            )
-        else:
-            _render_screener_table(
-                "Quarterly Shareholding Pattern",
-                t.get("shareholding", {}),
-                unit_label="Numbers in percentages",
-                bold_keywords=["Promoters", "FIIs", "DIIs"],
-                is_pct_table=True,
-            )
+            if fin_sel == "Annual P&L":
+                _render_screener_table(
+                    "Profit & Loss Statement",
+                    tables.get("profit_loss", {}),
+                    unit_label="Consolidated Figures in Rs. Crores",
+                    bold_keywords=["Sales", "Revenue", "Operating Profit", "Profit before tax", "Net Profit", "EPS"],
+                )
+            elif fin_sel == "Balance Sheet":
+                _render_screener_table(
+                    "Balance Sheet",
+                    tables.get("balance_sheet", {}),
+                    unit_label="Figures in Rs. Crores",
+                    bold_keywords=["Equity Capital", "Reserves", "Borrowings", "Total Liabilities", "Total Assets"],
+                )
+            elif fin_sel == "Cash Flows":
+                _render_screener_table(
+                    "Cash Flow Statement",
+                    tables.get("cash_flow", {}),
+                    unit_label="Figures in Rs. Crores",
+                    bold_keywords=["Cash from Operating Activity", "Net Cash Flow"],
+                )
+            else:
+                _render_screener_table(
+                    "Quarterly Shareholding Pattern",
+                    tables.get("shareholding", {}),
+                    unit_label="Numbers in percentages",
+                    bold_keywords=["Promoters", "FIIs", "DIIs"],
+                    is_pct_table=True,
+                )
+
+        _render_financial_tabs(t)
 
     elif section == "Statutory Disclosures":
         p_col, c_col = st.columns(2)

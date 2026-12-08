@@ -183,11 +183,19 @@ def render_compare_view(T: dict, is_dark: bool, logo_badge_fn, fmt_fn, trigger_a
                     st.toast(f"Added {clean_a} & {clean_b} to Watchlist")
                 st.rerun()
 
+        def _set_cmp_preset(a: str, b: str):
+            st.session_state["compare_ticker_a"], st.session_state["compare_ticker_b"] = a, b
+
         presets = [("TCS", "INFY"), ("HDFCBANK", "ICICIBANK"), ("BEL", "HAL"), ("RELIANCE", "ONGC"), ("ITC", "HINDUNILVR")]
         for col, (pa, pb) in zip(st.columns(len(presets)), presets):
-            if col.button(f"{pa} vs {pb}", key=f"cmp_pre_{pa}_{pb}", type="secondary", use_container_width=True):
-                st.session_state["compare_ticker_a"], st.session_state["compare_ticker_b"] = pa, pb
-                st.rerun()
+            col.button(
+                f"{pa} vs {pb}",
+                key=f"cmp_pre_{pa}_{pb}",
+                type="secondary",
+                use_container_width=True,
+                on_click=_set_cmp_preset,
+                args=(pa, pb),
+            )
 
     sym_a, sym_b = st.session_state["compare_ticker_a"], st.session_state["compare_ticker_b"]
     with st.spinner(f"Loading deterministic comparison for {sym_a} vs {sym_b}..."):

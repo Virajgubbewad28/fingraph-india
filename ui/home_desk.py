@@ -94,23 +94,30 @@ def render_home_desk(
             if submitted and hero_ticker:
                 trigger_analysis_fn(hero_ticker)
 
-        sec_cols = st.columns(len(SECTORS))
-        for col, sec_name in zip(sec_cols, SECTORS.keys()):
-            is_sel = st.session_state.get("sector_filter", "Popular") == sec_name
-            if col.button(
-                sec_name,
-                key=f"sec_{sec_name}",
-                type="primary" if is_sel else "secondary",
-                use_container_width=True,
-            ):
-                st.session_state["sector_filter"] = sec_name
-                st.rerun()
+        @st.fragment
+        def _render_sector_picks():
+            def _set_sector(name: str):
+                st.session_state["sector_filter"] = name
 
-        picks = SECTORS.get(st.session_state.get("sector_filter", "Popular"), SECTORS["Popular"])
-        chip_cols = st.columns(len(picks))
-        for col, sym in zip(chip_cols, picks):
-            if col.button(sym, key=f"chip_{sym}", type="secondary", use_container_width=True):
-                trigger_analysis_fn(sym)
+            sec_cols = st.columns(len(SECTORS))
+            for col, sec_name in zip(sec_cols, SECTORS.keys()):
+                is_sel = st.session_state.get("sector_filter", "Popular") == sec_name
+                col.button(
+                    sec_name,
+                    key=f"sec_{sec_name}",
+                    type="primary" if is_sel else "secondary",
+                    use_container_width=True,
+                    on_click=_set_sector,
+                    args=(sec_name,),
+                )
+
+            picks = SECTORS.get(st.session_state.get("sector_filter", "Popular"), SECTORS["Popular"])
+            chip_cols = st.columns(len(picks))
+            for col, sym in zip(chip_cols, picks):
+                if col.button(sym, key=f"chip_{sym}", type="secondary", use_container_width=True):
+                    trigger_analysis_fn(sym)
+
+        _render_sector_picks()
 
     # 3. My Watchlist Horizontal Strip
     wl_syms = get_watchlist(user_key)
@@ -128,16 +135,19 @@ def render_home_desk(
         )
     with wl_hdr_r:
         if len(wl_syms) >= 2:
-            if st.button(
+            def _go_compare(a: str, b: str):
+                st.session_state["compare_ticker_a"] = a
+                st.session_state["compare_ticker_b"] = b
+                st.session_state["active_section"] = "Compare Equities"
+
+            st.button(
                 f"Compare {wl_syms[0]} vs {wl_syms[1]}",
                 key="wl_quick_compare",
                 type="secondary",
                 use_container_width=True,
-            ):
-                st.session_state["compare_ticker_a"] = wl_syms[0]
-                st.session_state["compare_ticker_b"] = wl_syms[1]
-                st.session_state["active_section"] = "Compare Equities"
-                st.rerun()
+                on_click=_go_compare,
+                args=(wl_syms[0], wl_syms[1]),
+            )
 
     if wl_snaps:
         wl_cols = st.columns(4)
@@ -171,12 +181,24 @@ def render_home_desk(
                 )
                 b_open, b_rm = st.columns([3.2, 1.0])
                 with b_open:
-                    if st.button("Open →", key=f"wl_open_{sym}_{idx}", type="secondary", use_container_width=True):
-                        trigger_analysis_fn(sym)
+                    st.button(
+                        "Open →",
+                        key=f"wl_open_{sym}_{idx}",
+                        type="secondary",
+                        use_container_width=True,
+                        on_click=trigger_analysis_fn,
+                        args=(sym, False),
+                    )
                 with b_rm:
-                    if st.button("×", key=f"wl_rm_{sym}_{idx}", help=f"Remove {sym}", type="secondary", use_container_width=True):
-                        remove_from_watchlist(sym, user_key)
-                        st.rerun()
+                    st.button(
+                        "×",
+                        key=f"wl_rm_{sym}_{idx}",
+                        help=f"Remove {sym}",
+                        type="secondary",
+                        use_container_width=True,
+                        on_click=remove_from_watchlist,
+                        args=(sym, user_key),
+                    )
     else:
         st.caption("Your watchlist is empty. Open any NSE equity report and click **+ Watchlist** to pin it here.")
 
@@ -221,5 +243,11 @@ def render_home_desk(
                     </div>
                     """
                 )
-                if st.button(f"Open {item['symbol']} Report →", key=f"cov_{item['symbol']}", type="secondary", use_container_width=True):
-                    trigger_analysis_fn(item["symbol"])
+                st.button(
+                    f"Open {item['symbol']} Report →",
+                    key=f"cov_{item['symbol']}",
+                    type="secondary",
+                    use_container_width=True,
+                    on_click=trigger_analysis_fn,
+                    args=(item["symbol"], False),
+                )
