@@ -13,6 +13,7 @@ from core.data_engine.market_pulse import fetch_nse_market_pulse, get_recent_cac
 from core.data_engine.logo_fetcher import fetch_company_logo, get_logo_data_uri
 from core.graph.workflow import build_research_graph
 from core.report.pdf_generator import generate_institutional_pdf
+from core.db import db_get_report, db_save_report
 from core.watchlist import get_watchlist, get_watchlist_snapshots, is_in_watchlist, toggle_watchlist
 from ui.home_desk import render_home_desk
 from ui.compare_view import render_compare_view
@@ -78,7 +79,12 @@ def _cached_recent_coverage(limit: int = 12):
 
 @st.cache_data(ttl=900, max_entries=12, show_spinner=False)
 def _cached_run_pipeline(clean_ticker: str):
-    return _cached_research_graph().invoke({"ticker": clean_ticker})
+    cached_db = db_get_report(clean_ticker, max_age_hours=4.0)
+    if cached_db:
+        return cached_db
+    final_state = _cached_research_graph().invoke({"ticker": clean_ticker})
+    db_save_report(clean_ticker, final_state)
+    return final_state
 
 
 @st.cache_data(ttl=900, max_entries=8, show_spinner=False)
@@ -1033,8 +1039,12 @@ with st.sidebar:
     acct_ico = ":material/login:" if auth_mode == "guest" else ":material/logout:"
     if st.button(acct_lbl, icon=acct_ico, key="sb_account_btn", type="secondary", use_container_width=True):
         st.session_state.pop("auth_mode", None)
+        st.session_state.pop("user_email", None)
         st.session_state["prelogin_view"] = "auth" if auth_mode == "guest" else "landing"
-        st.rerun()
+        if auth_mode == "google" and hasattr(st, "logout"):
+            st.logout()
+        else:
+            st.rerun()
 
 # =============================================================================
 if st.session_state.get("security_notice"):

@@ -2,11 +2,15 @@ import json
 import re
 from typing import Dict, List
 
+import time
 from config import CACHE_DIR
+from core.db import db_get_watchlist, db_save_watchlist, is_db_enabled
 from core.security import sanitize_ticker
 
 WATCHLIST_FILE = CACHE_DIR / "watchlist.json"
 DEFAULT_WATCHLIST = ["TCS", "INFY", "HDFCBANK", "BEL"]
+_WL_MEM_CACHE: Dict[str, tuple] = {}
+_WL_MEM_TTL = 60.0
 
 
 def _clean_user_key(user_key: str) -> str:
@@ -32,13 +36,36 @@ def _save_store(store: Dict[str, List[str]]) -> None:
     WATCHLIST_FILE.write_text(json.dumps(store, indent=2), encoding="utf-8")
 
 
+def _persist_user_watchlist(key: str, items: List[str]) -> None:
+    _WL_MEM_CACHE[key] = (time.time(), list(items))
+    if is_db_enabled():
+        db_save_watchlist(key, items)
+    store = _load_store()
+    store[key] = list(items)
+    _save_store(store)
+
+
 def get_watchlist(user_key: str = "guest") -> List[str]:
     key = _clean_user_key(user_key)
+    cached = _WL_MEM_CACHE.get(key)
+    if cached and (time.time() - cached[0]) < _WL_MEM_TTL:
+        return list(cached[1])
+
+    if is_db_enabled():
+        db_items = db_get_watchlist(key)
+        if db_items is not None:
+            if not db_items:
+                db_items = list(DEFAULT_WATCHLIST)
+                db_save_watchlist(key, db_items)
+            _WL_MEM_CACHE[key] = (time.time(), list(db_items))
+            return list(db_items)
+
     store = _load_store()
     if key not in store:
         store[key] = list(DEFAULT_WATCHLIST)
         _save_store(store)
-    return store[key]
+    _WL_MEM_CACHE[key] = (time.time(), list(store[key]))
+    return list(store[key])
 
 
 def is_in_watchlist(symbol: str, user_key: str = "guest") -> bool:
@@ -51,12 +78,10 @@ def add_to_watchlist(symbol: str, user_key: str = "guest") -> bool:
     if not clean:
         return False
     key = _clean_user_key(user_key)
-    store = _load_store()
-    items = store.get(key, list(DEFAULT_WATCHLIST))
+    items = get_watchlist(key)
     if clean not in items:
         items.insert(0, clean)
-        store[key] = items[:20]
-        _save_store(store)
+        _persist_user_watchlist(key, items[:20])
         return True
     return False
 
@@ -66,11 +91,9 @@ def remove_from_watchlist(symbol: str, user_key: str = "guest") -> bool:
     if not clean:
         return False
     key = _clean_user_key(user_key)
-    store = _load_store()
-    items = store.get(key, list(DEFAULT_WATCHLIST))
+    items = get_watchlist(key)
     if clean in items:
-        store[key] = [s for s in items if s != clean]
-        _save_store(store)
+        _persist_user_watchlist(key, [s for s in items if s != clean])
         return True
     return False
 
